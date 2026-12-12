@@ -131,8 +131,10 @@ h1{font-size:clamp(22px,7.6vw,52px)}
 .art .sold{position:absolute;left:0;right:0;bottom:0;z-index:2;background:rgba(247,103,7,.5);color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6);font-weight:800;font-size:13px;letter-spacing:-.2px;text-align:center;padding:6px 4px}
 h1{white-space:normal;text-wrap:balance;word-break:keep-all}
 .art em.sale{position:absolute;top:8px;right:8px;z-index:2;font-style:normal;background:#E03131;color:#fff;font-weight:800;font-size:13px;padding:3px 10px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.sw{display:flex;gap:6px;justify-content:center;padding-top:16px}.sw a,.sw b{padding:8px 18px;border-radius:999px;border:1px solid var(--line);font-size:14px;text-decoration:none;font-weight:700}.sw b{background:var(--ink);color:var(--bg);border-color:var(--ink)}.sw a{color:var(--mut);background:var(--sf)}.draft{background:var(--goldS);border:1px solid var(--gold);color:var(--ink);border-radius:10px;padding:12px 14px;margin-bottom:14px;text-align:center}
 </style></head>
 <body><div class="wrap">
+<nav class="sw" aria-label="세트 선택"><b>오리진</b><a href="sfd.html">스피릿포지드</a></nav>
 <header>
 <button class="theme" id="theme" type="button"></button>
 <div><div class="set">League of Legends TCG</div><h1>리프트바운드 최저가 덱소스샵</h1><p class="tag">한글판 싱글카드 · 필요한 카드만 골라 담기</p><p id="upd"></p></div>
@@ -170,7 +172,7 @@ h1{white-space:normal;text-wrap:balance;word-break:keep-all}
 <script>
 /* ── 내 설정 ── */
 var CONFIG={
-  updated:"2026-11-01",
+  updated:"2026-12-12",
   kakao:"https://open.kakao.com/o/snnhTjSi",   // 오픈채팅 링크
   ships:[                          // [이름, 배송비, 무료 기준 금액(0이면 없음)]
     ["반값택배",2000,0],
@@ -230,7 +232,7 @@ ITEMS.forEach(function(x){var n=parseInt(x[6],10);
  if(x[2]==="A"&&AP[x[6]])x[4]=AP[x[6]];
  if(x[7]>0)x[8]=FP[n]||0});
 /* 직접 정한 가격 (만원 단위로 받은 값) */
-var OV={"303S":70000,"303aS":800000,"305S":28000,"302S":27000,"082E":18000,"161E":19000,"242E":11000,"160E":29000,"116R":12000,"111R":500,"058U":1900,"077R":1000,"080E":2000,"224U":700,"040E":9000,"081E":9000,"304S":30000,"247P":15000,"030P":15000,"078P":15000,"202P":15000,"246P":15000,"299S":70000,"300S":20000,"301S":32000,"306S":19000,"307S":42000,"308S":34000,"309S":39000,"310S":33000,"039aA":25000,"079aA":5000,"193aA":8000,"151aA":5000,"240aA":5000,"197aA":10000,"205aA":3000,"158aA":3000,"078aA":3000,"117aA":3000,"121aA":3000,"164aA":8000,"038E":2500,"039E":25000,"078E":2000,"120E":9000,"122E":29000,"123E":8500,"163E":9000,"164E":5500,"201E":7000,"202E":2000,"204E":9000,"245E":9000,"246E":2500,"248E":5000,"250E":2000,"258E":4000,"262E":3000,"264E":2500,"268E":4000,"149R":500,"156R":1500,"007aA":9900,"042aA":9900,"089aA":9900,"126aA":9900,"166aA":9900,"214aA":9900,"007bP":13000,"042bP":13000,"089bP":13000,"126bP":13000,"166bP":13000,"214bP":13000};
+var OV={"303S":70000,"303aS":800000,"305S":28000,"302S":27000,"082E":18000,"161E":19000,"242E":11000,"160E":29000,"116R":12000,"111R":500,"058U":1900,"077R":1000,"080E":2000,"224U":700,"040E":9000,"081E":9000,"304S":30000,"247P":15000,"030P":15000,"078P":15000,"202P":15000,"246P":15000,"299S":70000,"300S":25000,"301S":32000,"306S":25000,"307S":42000,"308S":34000,"309S":39000,"310S":33000,"039aA":25000,"079aA":5000,"193aA":8000,"151aA":5000,"240aA":5000,"197aA":10000,"205aA":3000,"158aA":3000,"078aA":3000,"117aA":3000,"121aA":3000,"164aA":8000,"038E":2500,"039E":25000,"078E":2000,"120E":9000,"122E":29000,"123E":8500,"163E":9000,"164E":5500,"201E":7000,"202E":2000,"204E":9000,"245E":9000,"246E":2500,"248E":5000,"250E":2000,"258E":4000,"262E":3000,"264E":2500,"268E":4000,"149R":500,"156R":1500,"007aA":9900,"042aA":9900,"089aA":9900,"126aA":9900,"166aA":9900,"214aA":9900,"007bP":13000,"042bP":13000,"089bP":13000,"126bP":13000,"166bP":13000,"214bP":13000};
 ITEMS.forEach(function(x){var v=OV[x[6]+x[2]];if(v)x[4]=v});
 var SALE={"299S":10};
 ITEMS.forEach(function(x){var d=SALE[x[6]+x[2]];if(d){x[12]=x[4];x[4]=Math.round(x[4]*(100-d)/10000)*100}});
